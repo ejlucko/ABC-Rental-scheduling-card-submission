@@ -1,0 +1,144 @@
+
+
+
+
+
+
+.card {
+  max-width: 780px;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(2, 20, 38, .08);
+  overflow: clip;
+  border: 2px solid rgba(var(--brand), .15);
+}
+
+.card__banner {
+  display: flex; gap: .5rem; align-items: center;
+  background: linear-gradient(180deg, rgba(26,115,232,.18), rgba(26,115,232,.06));
+  padding: .6rem .9rem;
+  font-weight: 600; color: var(--brand);
+  .icon { font-size: 1.1rem; }
+}
+
+.card__body { padding: 1.25rem; }
+
+.meta {
+  display: grid; gap: .5rem 1rem;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  margin-bottom: .75rem;
+
+  .meta__pill {
+    grid-column: 1 / -1;
+    color: var(--positive); font-weight: 700;
+    &:before { content: '➤ '; }
+  }
+
+  .date {
+    grid-column: 1 / -1;
+    font-size: 1.35rem; font-weight: 800; color: var(--ink); margin: 0;
+  }
+
+  .timezone {
+    grid-column: 1 / -1;
+    display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center;
+    font-size: .95rem; color: var(--muted);
+
+    select {
+      border: 1px solid #d1d5db; border-radius: 8px; padding: .4rem .6rem; color: var(--ink);
+      background: var(--surface);
+    }
+
+    .link-btn {
+      border: 0; background: transparent; color: var(--brand); font-weight: 700;
+      cursor: pointer; padding: 0;
+    }
+  }
+}
+
+.slots {
+  list-style: none; padding: 0; margin: .75rem 0 1rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem;
+
+  .slot {
+    width: 100%; padding: .8rem 0; border-radius: 10px;
+    border: 1.5px solid #e5e7eb; background: #f8fafc; color: var(--ink);
+    font-weight: 700; cursor: pointer;
+    &.slot--selected {
+      border-color: var(--brand); background: #e8f2ff; box-shadow: inset 0 0 0 2px rgba(var(--brand), .3);
+    }
+    &.slot--disabled {
+      color: #9ca3af; background: #f1f5f9; cursor: not-allowed; opacity: .7;
+    }
+  }
+}
+
+.actions {
+  display: flex; justify-content: flex-end;
+  .cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .9rem 1.2rem; border-radius: 999px;
+    border: none; color: white; font-weight: 800; letter-spacing: .04em;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    box-shadow: 0 6px 16px rgba(0,0,0,.12);
+    cursor: pointer;
+    &:disabled { opacity: .5; cursor: default; }
+    .arrow { font-size: 1.2rem; }
+  }
+}
+
+.drawer {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, .28);
+  display: grid; place-items: center;
+}
+.drawer__content {
+  width: min(560px, 96vw);
+  background: var(--surface); border-radius: 14px; padding: 1rem; box-shadow: 0 10px 24px rgba(2,20,38,.18);
+}
+.drawer__content header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem;
+}
+.icon-btn { border: none; background: transparent; font-size: 1.15rem; cursor: pointer; }
+.dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; list-style: none; margin: 0; padding: .25rem; }
+.date-btn { padding: .7rem .6rem; border-radius: 10px; border: 1.5px solid #e5e7eb; background: #f8fafc; cursor: pointer; font-weight: 700; }
+.date-btn--active { border-color: var(--brand); background: #e8f2ff; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.hidden { display: none !important; }
+
+
+.urgency {
+  margin: .5rem 1.25rem 0; color: #0f766e; background: #ecfeff;
+  border: 1px solid rgba(20,184,166,.25); padding: .5rem .75rem; border-radius: 10px; font-weight: 600;
+}
+
+.suggestion {
+  display: flex; align-items: center; gap: .5rem;
+  margin: .25rem 0 .5rem; padding: .5rem .75rem; border-radius: 10px;
+  background: var(--surface)7ed; color: #9a3412; border: 1px solid rgba(251,146,60,.35);
+  .bulb { font-size: 1.1rem; }
+  .suggestion__link {
+    border: none; background: transparent; color: #c2410c; text-decoration: underline; cursor: pointer; font-weight: 800;
+  }
+}
+
+
+.helper.recommended {
+  margin-top: .25rem; color: #0369a1; font-weight: 600;
+}
+
+.slot__badge {
+  display: inline-block; margin-left: .5rem; font-size: .75rem;
+  background: #e0f2fe; color: #075985; padding: .1rem .4rem; border-radius: 999px; font-weight: 800;
+}
+
+.toast {
+  position: fixed; bottom: 16px; right: 16px;
+  background: #0f172a; color: var(--surface); padding: .75rem 1rem; border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2); font-weight: 700;
+}

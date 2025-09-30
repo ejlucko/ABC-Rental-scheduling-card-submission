@@ -1,0 +1,90 @@
+<section class="card" role="region" aria-labelledby="sched-heading">
+  <div class="card__banner" aria-live="polite">
+    <span class="icon">⚡</span>
+    <span>{{ nudgeText() }}</span>
+  </div>
+
+  <div class="urgency" role="status">
+    Only {{ openSlots() }} slots left this week — earlier times fill up first.
+  </div>
+
+  <div class="card__body">
+    <div class="meta">
+      <div class="meta__pill">🟢 Earliest Available</div>
+
+      <h2 id="sched-heading" class="date">
+        {{ days()[selectedDayIdx()].label }}
+      </h2>
+      <div class="helper recommended">
+        Recommended: {{ earliestOpen()?.slot?.time }} on {{ days()[0].date | date:'EEE' }}
+      </div>
+
+      <div class="timezone">
+        <label for="tz" class="sr-only">Time Zone</label>
+        <span>Time Zone:</span>
+        <select id="tz" [value]="timezone()" (change)="timezone.set(($any($event.target)).value)">
+          <option *ngFor="let tz of tzOptions" [value]="tz">{{ tz }}</option>
+        </select>
+
+        <button class="link-btn" type="button" (click)="quickPickEarliest()">Quick Pick (earliest)</button>
+        <button class="link-btn" type="button" (click)="openDrawer()">Show More Dates</button>
+      </div>
+    </div>
+
+    <div class="suggestion" *ngIf="isLaterSelection()">
+      <span class="bulb" aria-hidden="true">💡</span>
+      Save time: pick the earliest available —
+      <button class="suggestion__link" type="button" (click)="switchToEarliest()">
+        Switch to {{ earliestOpen()?.slot?.time }} ({{ days()[0].date | date:'EEE' }})
+      </button>
+    </div>
+
+    <ul class="slots" role="list">
+      <li *ngFor="let s of days()[selectedDayIdx()].slots">
+        <button
+          class="slot"
+          type="button"
+          [attr.aria-pressed]="selectedSlot()?.iso === s.iso"
+          [disabled]="s.disabled"
+          [ngClass]="{ 'slot--selected': selectedSlot()?.iso === s.iso, 'slot--disabled': s.disabled }"
+          (click)="pickSlot(s)"
+          (keydown.enter)="pickSlot(s)"
+          (keydown.space)="pickSlot(s)"
+        >
+          {{ s.time }}
+          <span *ngIf="earliestOpen()?.slot?.iso === s.iso" class="slot__badge" aria-label="Recommended">
+            Recommended
+          </span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="actions">
+      <button class="cta" type="button" [disabled]="!selectedSlot()" (click)="schedule()" [attr.aria-disabled]="!selectedSlot()">
+        SCHEDULE NOW <span class="arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" *ngIf="toastMsg()">{{ toastMsg() }}</div>
+  </div>
+
+  <div class="drawer" [class.hidden]="!showMore()" [attr.aria-hidden]="!showMore()">
+    <div #drawerContent class="drawer__content" role="dialog" aria-modal="true" aria-label="Choose another date" tabindex="-1" (keydown)="handleDrawerKeydown($event)">
+      <header>
+        <strong>Select a date</strong>
+        <button type="button" class="icon-btn" (click)="closeDrawer()" aria-label="Close">✕</button>
+      </header>
+      <ul class="dates">
+        <li *ngFor="let d of days(); let i = index">
+          <button
+            class="date-btn"
+            [ngClass]="{'date-btn--active': i === selectedDayIdx()}"
+            (click)="pickDay(i); showMore.set(false)"
+          >
+            {{ d.date | date:'EEE, MMM d' }}
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
